@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="app-panel">
+  <div class="app-title">
+    <a href="{{ url_for('home') }}">‹</a>
+    <h1>AI Search</h1>
+  </div>
+  <form class="stack-form" method="post">
+    <textarea name="question" rows="4" placeholder="What do you want explained?">{{ question }}</textarea>
+    <button type="submit">Search</button>
+  </form>
+  {% if answer %}
+  <article class="answer-bubble">
+    <strong>Quick Facts</strong>
+    <div class="markdown-content">{{ answer | markdown }}</div>
+  </article>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Phone Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-{{ request.cookies.get('theme', 'light') }}">
+  <main class="stage">
+    <section class="phone" aria-label="AI Phone Simulator">
+      <div class="phone-side-button phone-side-button-left"></div>
+      <div class="phone-side-button phone-side-button-right"></div>
+      <div class="screen">
+        <div class="notch"></div>
+        <header class="status-bar">
+          <span>{{ phone_time }}</span>
+          <div class="status-icons" aria-label="Phone status">
+            <span class="signal">5G</span>
+            <span class="battery"><span></span></span>
+          </div>
+        </header>
+        <div class="app-view">
+          {% block content %}{% endblock %}
+        </div>
+        <nav class="dock" aria-label="Phone dock">
+          <a class="{{ 'active' if active_app == 'home' else '' }}" href="{{ url_for('home') }}" title="Home">⌂</a>
+          <a class="{{ 'active' if active_app == 'assistant' else '' }}" href="{{ url_for('assistant') }}" title="AI Assistant">AI</a>
+          <a class="{{ 'active' if active_app == 'messages' else '' }}" href="{{ url_for('messages') }}" title="Messages">💬</a>
+          <a class="{{ 'active' if active_app == 'notes' else '' }}" href="{{ url_for('notes') }}" title="Notes">📝</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="app-panel calculator-app">
+  <div class="app-title">
+    <a href="{{ url_for('home') }}">‹</a>
+    <h1>Calculator</h1>
+  </div>
+  <input id="calc-display" class="calc-display" readonly value="0">
+  <div class="calc-grid">
+    {% for key in ['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+'] %}
+    <button type="button" data-key="{{ key }}">{{ key }}</button>
+    {% endfor %}
+    <button type="button" class="wide danger" data-key="clear">C</button>
+  </div>
+</section>
+<script>
+  const display = document.querySelector("#calc-display");
+  let expression = "";
+
+  document.querySelectorAll("[data-key]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const key = button.dataset.key;
+      if (key === "clear") {
+        expression = "";
+        display.value = "0";
+        return;
+      }
+      if (key === "=") {
+        try {
+          expression = String(Function(`"use strict"; return (${expression || "0"})`)());
+          display.value = expression;
+        } catch {
+          display.value = "Error";
+          expression = "";
+        }
+        return;
+      }
+      expression += key;
+      display.value = expression;
+    });
+  });
+</script>
+{% endblock %}

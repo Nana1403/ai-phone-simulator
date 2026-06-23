@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="app-panel">
+  <div class="app-title">
+    <a href="{{ url_for('home') }}">‹</a>
+    <h1>Messages</h1>
+  </div>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <div class="chat-list">
+    {% for message in messages %}
+    <div class="message {{ 'mine' if message.sender == 'You' else 'theirs' }}">
+      <span>{{ message.sender }}</span>
+      {% if message.sender == 'You' %}
+      <p>{{ message.text }}</p>
+      {% else %}
+      <div class="markdown-content">{{ message.text | markdown }}</div>
+      {% endif %}
+    </div>
+    {% else %}
+    <p class="empty">Start a simulated text conversation.</p>
+    {% endfor %}
+  </div>
+  <form class="compose" method="post">
+    <input name="text" placeholder="Message AI Friend">
+    <button type="submit">Send</button>
+  </form>
+</section>
+{% endblock %}

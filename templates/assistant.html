@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="app-panel">
+  <div class="app-title">
+    <a href="{{ url_for('home') }}">‹</a>
+    <h1>AI Assistant</h1>
+  </div>
+  <form class="stack-form" method="post">
+    <textarea name="question" rows="5" placeholder="Ask for homework help, coding ideas, summaries, or travel tips">{{ question }}</textarea>
+    <button type="submit">Ask AI</button>
+  </form>
+  {% if answer %}
+  <article class="answer-bubble">
+    <strong>Neo AI</strong>
+    <div class="markdown-content">{{ answer | markdown }}</div>
+  </article>
+  {% endif %}
+</section>
+{% endblock %}

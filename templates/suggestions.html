@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="app-panel">
+  <div class="app-title">
+    <a href="{{ url_for('home') }}">‹</a>
+    <h1>Smart Ideas</h1>
+  </div>
+  <form class="stack-form" method="post">
+    <input name="prompt" value="{{ prompt }}" placeholder="Books, movies, study tips, coding projects">
+    <button type="submit">Recommend</button>
+  </form>
+  {% if answer %}
+  <article class="answer-bubble">
+    <strong>Suggestion</strong>
+    <div class="markdown-content">{{ answer | markdown }}</div>
+  </article>
+  {% endif %}
+</section>
+{% endblock %}

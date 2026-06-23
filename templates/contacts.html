@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="app-panel">
+  <div class="app-title">
+    <a href="{{ url_for('home') }}">‹</a>
+    <h1>Contacts</h1>
+  </div>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form class="stack-form" method="post">
+    <input name="name" placeholder="Name">
+    <input name="phone" placeholder="Phone">
+    <input name="email" placeholder="Email">
+    <button type="submit">Add Contact</button>
+  </form>
+  <div class="item-list">
+    {% for contact in contacts %}
+    <article class="mini-card">
+      <form method="post" action="{{ url_for('edit_contact', contact_id=contact.id) }}">
+        <input name="name" value="{{ contact.name }}">
+        <input name="phone" value="{{ contact.phone }}">
+        <input name="email" value="{{ contact.email }}">
+        <button type="submit">Save</button>
+      </form>
+      <form method="post" action="{{ url_for('delete_contact', contact_id=contact.id) }}">
+        <button class="danger" type="submit">Delete</button>
+      </form>
+    </article>
+    {% else %}
+    <p class="empty">No contacts saved.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

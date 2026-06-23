@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="app-panel">
+  <div class="app-title">
+    <a href="{{ url_for('home') }}">‹</a>
+    <h1>Notes</h1>
+  </div>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form class="search-row" method="get">
+    <input name="q" value="{{ query }}" placeholder="Search notes">
+    <button type="submit">Find</button>
+  </form>
+  <form class="stack-form" method="post">
+    <input name="title" placeholder="Title">
+    <textarea name="content" rows="3" placeholder="Write a note"></textarea>
+    <button type="submit">Add Note</button>
+  </form>
+  <div class="item-list">
+    {% for note in notes %}
+    <article class="mini-card">
+      <form method="post" action="{{ url_for('edit_note', note_id=note.id) }}">
+        <input name="title" value="{{ note.title }}">
+        <textarea name="content" rows="3">{{ note.content }}</textarea>
+        <button type="submit">Save</button>
+      </form>
+      <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}">
+        <button class="danger" type="submit">Delete</button>
+      </form>
+    </article>
+    {% else %}
+    <p class="empty">No notes yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

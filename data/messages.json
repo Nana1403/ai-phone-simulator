@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "sender": "AI Friend",
+    "text": "Hi! I am your simulated AI texting buddy."
+  },
+  {
+    "id": 2,
+    "sender": "You",
+    "text": "hello"
+  },
+  {
+    "id": 3,
+    "sender": "AI Friend",
+    "text": "I hear you. Tell me more about 'hello'."
+  }
+]

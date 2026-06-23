@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="app-panel">
+  <div class="app-title">
+    <a href="{{ url_for('home') }}">‹</a>
+    <h1>Calendar</h1>
+  </div>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form class="stack-form" method="post">
+    <input name="date" type="date">
+    <input name="title" placeholder="Event title">
+    <button type="submit">Add Event</button>
+  </form>
+  <div class="item-list">
+    {% for event in events %}
+    <article class="event-row">
+      <div>
+        <strong>{{ event.date }}</strong>
+        <p>{{ event.title }}</p>
+      </div>
+      <form method="post" action="{{ url_for('delete_event', event_id=event.id) }}">
+        <button class="danger icon-button" type="submit">×</button>
+      </form>
+    </article>
+    {% else %}
+    <p class="empty">No events yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

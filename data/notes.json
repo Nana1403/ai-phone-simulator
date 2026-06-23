@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "title": "Shopping List",
+    "content": "Milk\nEggs\nBread"
+  },
+  {
+    "id": 2,
+    "title": "Flask Ideas",
+    "content": "Add voice assistant, AI camera, and study buddy screens later."
+  }
+]

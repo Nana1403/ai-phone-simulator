@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="home-screen">
+  <div class="home-header">
+    <p>{{ phone_date }}</p>
+    <h1>NeoPhone AI</h1>
+  </div>
+
+  <div class="app-grid">
+    <a class="app-icon" href="{{ url_for('assistant') }}"><span>🤖</span><strong>Assistant</strong></a>
+    <a class="app-icon" href="{{ url_for('messages') }}"><span>💬</span><strong>Messages</strong></a>
+    <a class="app-icon" href="{{ url_for('notes') }}"><span>📝</span><strong>Notes</strong></a>
+    <a class="app-icon" href="{{ url_for('contacts') }}"><span>👥</span><strong>Contacts</strong></a>
+    <a class="app-icon" href="{{ url_for('calendar') }}"><span>📅</span><strong>Calendar</strong></a>
+    <a class="app-icon" href="{{ url_for('calculator') }}"><span>🧮</span><strong>Calculator</strong></a>
+    <a class="app-icon" href="{{ url_for('suggestions') }}"><span>🌦️</span><strong>Ideas</strong></a>
+    <a class="app-icon" href="{{ url_for('search') }}"><span>🔍</span><strong>Search</strong></a>
+  </div>
+
+  <div class="theme-row" aria-label="Theme chooser">
+    <a href="{{ url_for('set_theme', theme_name='light') }}" class="swatch light" title="Light theme"></a>
+    <a href="{{ url_for('set_theme', theme_name='dark') }}" class="swatch dark" title="Dark theme"></a>
+    <a href="{{ url_for('set_theme', theme_name='blue') }}" class="swatch blue" title="Blue theme"></a>
+    <a href="{{ url_for('set_theme', theme_name='green') }}" class="swatch green" title="Green theme"></a>
+  </div>
+</section>
+{% endblock %}
